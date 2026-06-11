@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="박재형 자기소개 포트폴리오" />
+<title>박재형 | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+    --bg:#0f172a;
+    --surface:#1e293b;
+    --surface-2:#273449;
+    --primary:#14b8a6;
+    --primary-light:#38bdf8;
+    --text:#e2e8f0;
+    --muted:#94a3b8;
+    --border:rgba(255,255,255,.08);
+    --shadow:0 20px 40px rgba(0,0,0,.35);
+    --radius:20px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at 15% 20%, rgba(20,184,166,.12), transparent 25%),
+    radial-gradient(circle at 85% 15%, rgba(56,189,248,.12), transparent 25%),
+    radial-gradient(circle at 50% 90%, rgba(20,184,166,.08), transparent 35%);
+    pointer-events:none;
+    z-index:-1;
+}
+
+.container{
+    width:min(1200px,92%);
+    margin:auto;
+}
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    backdrop-filter:blur(18px);
+    background:rgba(15,23,42,.75);
+    border-bottom:1px solid var(--border);
+}
+
+.navbar{
+    height:72px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-family:'Montserrat',sans-serif;
+    font-size:1.2rem;
+    font-weight:800;
+    letter-spacing:.05em;
+}
+
+.logo span{
+    color:var(--primary);
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:2rem;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--text);
+    font-weight:500;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--primary-light);
+}
+
+.menu-btn{
+    display:none;
+    background:none;
+    border:none;
+    color:white;
+    font-size:1.5rem;
+    cursor:pointer;
+    min-width:44px;
+    min-height:44px;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+    linear-gradient(135deg, rgba(20,184,166,.15), transparent 35%),
+    linear-gradient(315deg, rgba(56,189,248,.12), transparent 40%);
+}
+
+.hero-grid{
+    display:grid;
+    gap:2rem;
+    align-items:center;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem;
+    padding:.6rem 1rem;
+    border-radius:999px;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.05);
+    margin-bottom:1.2rem;
+    color:var(--primary-light);
+    font-size:.9rem;
+}
+
+.hero h1{
+    font-family:'Montserrat',sans-serif;
+    font-size:clamp(2.4rem,7vw,5rem);
+    line-height:1.05;
+    margin-bottom:1rem;
+}
+
+.hero h1 span{
+    color:var(--primary);
+}
+
+.hero p{
+    color:var(--muted);
+    max-width:650px;
+    font-size:1.05rem;
+}
+
+.hero-actions{
+    margin-top:2rem;
+    display:flex;
+    gap:1rem;
+    flex-wrap:wrap;
+}
+
+.btn{
+    text-decoration:none;
+    min-height:44px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:0.95rem 1.4rem;
+    border-radius:14px;
+    transition:.3s;
+    font-weight:600;
+}
+
+.btn-primary{
+    background:linear-gradient(135deg,var(--primary),var(--primary-light));
+    color:white;
+}
+
+.btn-outline{
+    border:1px solid var(--border);
+    color:var(--text);
+    background:rgba(255,255,255,.03);
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+.section{
+    padding:100px 0;
+}
+
+.section-title{
+    font-family:'Montserrat',sans-serif;
+    font-size:2rem;
+    margin-bottom:3rem;
+    text-align:center;
+}
+
+.section-title span{
+    color:var(--primary);
+}
+
+.grid{
+    display:grid;
+    gap:1.5rem;
+}
+
+.card{
+    background:rgba(30,41,59,.65);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(18px);
+    border-radius:var(--radius);
+    padding:1.8rem;
+    transition:.35s;
+    box-shadow:var(--shadow);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:rgba(20,184,166,.35);
+}
+
+.card i{
+    font-size:1.8rem;
+    color:var(--primary);
+    margin-bottom:1rem;
+}
+
+.card h3{
+    margin-bottom:.7rem;
+}
+
+.card p{
+    color:var(--muted);
+}
+
+.profile-grid{
+    display:grid;
+    gap:1.5rem;
+}
+
+.info-item{
+    display:flex;
+    align-items:center;
+    gap:1rem;
+}
+
+.info-item i{
+    width:48px;
+    height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:12px;
+    background:rgba(20,184,166,.15);
+    color:var(--primary);
+}
+
+.contact-card{
+    text-align:center;
+}
+
+.contact-card a{
+    color:var(--primary-light);
+    text-decoration:none;
+    word-break:break-word;
+}
+
+footer{
+    padding:40px 0;
+    text-align:center;
+    color:var(--muted);
+    border-top:1px solid var(--border);
+}
+
+.fade{
+    opacity:0;
+    transform:translateY(40px);
+    transition:all .8s ease;
+}
+
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@media (min-width:768px){
+    .hero-grid{
+        grid-template-columns:1.2fr .8fr;
+    }
+
+    .grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .profile-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media (min-width:1024px){
+    .grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media (max-width:767px){
+
+    .nav-links{
+        position:absolute;
+        top:72px;
+        left:0;
+        width:100%;
+        flex-direction:column;
+        background:#111c32;
+        padding:1.5rem;
+        display:none;
+        border-bottom:1px solid var(--border);
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .hero{
+        padding-top:100px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="container navbar">
+        <div class="logo">PARK<span>.</span>PORTFOLIO</div>
+
+        <button class="menu-btn" aria-label="메뉴 열기">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <ul class="nav-links">
+            <li><a href="#home">홈</a></li>
+            <li><a href="#about">소개</a></li>
+            <li><a href="#profile">프로필</a></li>
+            <li><a href="#contact">연락처</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="container hero-grid">
+        <div class="hero-content fade">
+            <div class="badge">
+                <i class="fa-solid fa-user"></i>
+                Personal Portfolio
+            </div>
+
+            <h1>안녕하세요.<br><span>박재형</span>입니다.</h1>
+
+            <p>
+                사람과의 진정성 있는 관계를 중요하게 생각하며,
+                꾸준한 성장과 깊이 있는 사고를 추구하는 INFJ 성향의 사람입니다.
+                새로운 경험과 배움을 통해 더 나은 내일을 만들어가는 것을 목표로 합니다.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#about" class="btn btn-primary">자기소개 보기</a>
+                <a href="#contact" class="btn btn-outline">연락하기</a>
+            </div>
+        </div>
+
+        <div class="card fade">
+            <h3>Quick Overview</h3>
+            <br>
+            <div class="info-item">
+                <i class="fa-solid fa-user"></i>
+                <div>
+                    <strong>이름</strong><br>
+                    박재형
+                </div>
+            </div>
+            <br>
+            <div class="info-item">
+                <i class="fa-solid fa-brain"></i>
+                <div>
+                    <strong>MBTI</strong><br>
+                    INFJ
+                </div>
+            </div>
+            <br>
+            <div class="info-item">
+                <i class="fa-solid fa-droplet"></i>
+                <div>
+                    <strong>혈액형</strong><br>
+                    B형
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="container">
+        <h2 class="section-title fade">About <span>Me</span></h2>
+
+        <div class="grid">
+            <div class="card fade">
+                <i class="fa-solid fa-lightbulb"></i>
+                <h3>성향</h3>
+                <p>
+                    INFJ 유형으로서 깊이 있는 사고와 공감 능력을 바탕으로
+                    사람과 의미 있는 관계를 만들어가는 것을 중요하게 생각합니다.
+                </p>
+            </div>
+
+            <div class="card fade">
+                <i class="fa-solid fa-microphone"></i>
+                <h3>취미</h3>
+                <p>
+                    노래 부르기를 좋아합니다.
+                    음악을 통해 감정을 표현하고 에너지를 얻으며,
+                    새로운 곡을 배우는 과정 자체를 즐깁니다.
+                </p>
+            </div>
+
+            <div class="card fade">
+                <i class="fa-solid fa-heart"></i>
+                <h3>좋아하는 것</h3>
+                <p>
+                    저를 좋아해 주는 사람들과의 따뜻한 관계를 소중하게 생각합니다.
+                    진심 어린 소통과 신뢰를 가장 가치 있게 여깁니다.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="profile">
+    <div class="container">
+        <h2 class="section-title fade">Personal <span>Profile</span></h2>
+
+        <div class="profile-grid">
+            <div class="card fade">
+                <div class="info-item">
+                    <i class="fa-solid fa-signature"></i>
+                    <div>
+                        <strong>이름</strong><br>
+                        박재형
+                    </div>
+                </div>
+            </div>
+
+            <div class="card fade">
+                <div class="info-item">
+                    <i class="fa-solid fa-brain"></i>
+                    <div>
+                        <strong>MBTI</strong><br>
+                        INFJ
+                    </div>
+                </div>
+            </div>
+
+            <div class="card fade">
+                <div class="info-item">
+                    <i class="fa-solid fa-droplet"></i>
+                    <div>
+                        <strong>혈액형</strong><br>
+                        B형
+                    </div>
+                </div>
+            </div>
+
+            <div class="card fade">
+                <div class="info-item">
+                    <i class="fa-solid fa-music"></i>
+                    <div>
+                        <strong>취미</strong><br>
+                        노래 부르기
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="contact">
+    <div class="container">
+        <h2 class="section-title fade">Get In <span>Touch</span></h2>
+
+        <div class="card contact-card fade">
+            <i class="fa-solid fa-envelope"></i>
+            <h3>이메일</h3>
+            <p>
+                <a href="mailto:qwg1211@naver.com">
+                    qwg1211@naver.com
+                </a>
+            </p>
+            <br>
+            <p style="color:var(--muted)">
+                언제든지 편하게 연락 주세요.
+            </p>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        © 2026 박재형 Portfolio. All Rights Reserved.
+    </div>
+</footer>
+
+<script>
+const menuBtn = document.querySelector('.menu-btn');
+const navLinks = document.querySelector('.nav-links');
+
+menuBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+    });
+});
+
+const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add('show');
+        }
+    });
+},{
+    threshold:0.15
+});
+
+document.querySelectorAll('.fade').forEach(el=>{
+    observer.observe(el);
+});
+</script>
+
+</body>
+</html>
